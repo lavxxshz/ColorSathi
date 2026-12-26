@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}{{ site.name }}{% endblock %}
+{% block content %}
+<a href="/sites" class="text-sm text-teal-700">&larr; All sites</a>
+<h1 class="mb-3 mt-2 text-2xl font-semibold">{{ site.name }}</h1>
+<dl class="space-y-2 rounded-xl bg-white p-4 shadow-sm text-sm">
+  <div><dt class="text-slate-500">Status</dt><dd>{{ site.status }}</dd></div>
+  <div><dt class="text-slate-500">Address</dt><dd>{{ site.address or "-" }}</dd></div>
+  <div><dt class="text-slate-500">Client</dt><dd>{{ site.client_name or "-" }}</dd></div>
+</dl>
+<p class="mt-4 text-sm text-slate-500">Quotation, payments, materials and warranty will appear here.</p>
+{% endblock %}

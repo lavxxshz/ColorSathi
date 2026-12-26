@@ -1,0 +1,8 @@
+<li class="rounded-xl bg-white p-4 shadow-sm">
+  <div class="flex items-center justify-between">
+    <a href="/sites/{{ site.id }}" class="font-medium text-teal-800">{{ site.name }}</a>
+    <span class="rounded-full bg-teal-100 px-2 py-0.5 text-xs text-teal-800">{{ site.status }}</span>
+  </div>
+  {% if site.address %}<div class="text-sm text-slate-600">{{ site.address }}</div>{% endif %}
+  {% if site.client_name %}<div class="text-sm text-slate-500">Client: {{ site.client_name }}</div>{% endif %}
+</li>

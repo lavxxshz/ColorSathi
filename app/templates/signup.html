@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Create company{% endblock %}
+{% block content %}
+<h1 class="mb-1 text-2xl font-semibold">Create your company</h1>
+<p class="mb-4 text-sm text-slate-600">{{ phone }} is verified.</p>
+{% if error %}
+  <p class="mb-3 rounded-lg bg-red-100 p-3 text-sm text-red-800">{{ error }}</p>
+{% endif %}
+<form method="post" action="/signup" class="space-y-3 rounded-xl bg-white p-4 shadow-sm">
+  <input name="company_name" required placeholder="Company name"
+         class="w-full rounded-lg border border-slate-300 p-2">
+  <input name="full_name" required placeholder="Your name"
+         class="w-full rounded-lg border border-slate-300 p-2">
+  <button class="w-full rounded-lg bg-teal-700 p-2 font-medium text-white">Create and continue</button>
+</form>
+{% endblock %}

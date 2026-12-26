@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+jinja2
+python-multipart
+sqlmodel
+psycopg[binary]
+alembic
+pydantic-settings
+pyjwt
+pytest
+httpx

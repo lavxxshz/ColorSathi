@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Sites{% endblock %}
+{% block content %}
+<h1 class="mb-4 text-2xl font-semibold">Sites</h1>
+
+<form hx-post="/sites" hx-target="#site-list" hx-swap="afterbegin"
+      hx-on::after-request="if(event.detail.successful) this.reset()"
+      class="mb-6 space-y-2 rounded-xl bg-white p-4 shadow-sm">
+  <input name="name" required placeholder="Site name"
+         class="w-full rounded-lg border border-slate-300 p-2">
+  <input name="address" placeholder="Address"
+         class="w-full rounded-lg border border-slate-300 p-2">
+  <input name="client_name" placeholder="Client name"
+         class="w-full rounded-lg border border-slate-300 p-2">
+  <button class="w-full rounded-lg bg-teal-700 p-2 font-medium text-white">Add site</button>
+</form>
+
+<ul id="site-list" class="space-y-2">
+  {% for site in sites %}
+    {% include "partials/site_row.html" %}
+  {% endfor %}
+</ul>
+{% endblock %}
